@@ -1,14 +1,8 @@
 {
-  "name": "NutriTrack",
+  "name": "NutriTrack Beslenme Günlüğü",
   "short_name": "NutriTrack",
-  "description": "Beslenme ve hareket günlüğü",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
-  "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
-  ]
+  "background_color": "#f7f4f6",
+  "theme_color": "#681d38"
 }
