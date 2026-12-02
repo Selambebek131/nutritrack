@@ -1,7 +1,18 @@
-NutriTrack V4 - iPhone PWA
+NutriTrack V6 - iPhone PWA
+
 Dosyalar: index.html, manifest.json, sw.js
-GitHub Pages projenizin köküne bu dosyaları yükleyip eskilerinin üzerine yazın. Cache sürümü V4 olarak yenilendi.
-iPhone: Safari > Paylaş > Ana Ekrana Ekle.
-Veriler cihazdaki tarayıcı localStorage alanında saklanır. Güncellemeden önce Yedek bölümünden JSON yedeği alın.
-Yeni: Öğün oluşturma penceresi daha güvenilir DOM seçimiyle açılır; suyu 150 ml veya özel miktarla geri azaltma; modal, sayfa, kart ve su halkası animasyonları.
-Besin değerleri yaklaşık örnek değerlerdir. Pişirme ek yağ tahmini içerir. Bulut eşitlemesi yoktur.
+
+Kurulum / güncelleme:
+1. Bu üç dosyayı GitHub reposundaki nutritrack klasörünün köküne yükle.
+2. Eski dosyaların üzerine yaz.
+3. GitHub Pages dağıtımının tamamlanmasını bekle.
+4. iPhone Safari'de sayfayı tamamen kapatıp yeniden aç. Gerekirse ana ekrandaki eski kısayolu kaldırıp siteyi tekrar Ana Ekrana Ekle.
+
+Özellikler:
+- iPhone mobil görünüm ve çift dokunma / yakınlaştırma engeli
+- Genişletilmiş Türk ve dünya mutfağı besin kataloğu
+- Gramaj / porsiyon seçimi ve özel besin ekleme
+- Tarihe göre kilo günlüğü, grafik ve aylık karşılaştırma
+- Yerel yedekleme / geri yükleme
+
+Not: Besin değerleri yaklaşık referans değerleridir. Marka, tarif ve porsiyon değerleri farklılık gösterebilir. Kilo takibi yalnızca bilgilendirme amaçlıdır; tıbbi öneri değildir.
