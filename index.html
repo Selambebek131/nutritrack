@@ -79,6 +79,40 @@ body.modal-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscr
 @media(max-width:480px){.modal{padding-left:0;padding-right:0;padding-bottom:0}.sheet{border-radius:21px 21px 0 0;max-height:calc(100dvh - env(safe-area-inset-top));padding-left:14px;padding-right:14px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.goal-options{grid-template-columns:1fr}.sheethead{top:-17px}}
 @media(prefers-reduced-motion:reduce){.sheet,.modal.open .sheet{animation:none;transform:none;opacity:1}}
 
+
+/* V9: iPhone Kilo page scroll clearance + stronger section artwork */
+html, body { min-height:100%; }
+body { overflow-x:hidden; }
+.app { min-height:100svh; padding-bottom:calc(132px + env(safe-area-inset-bottom)); }
+#weight { display:none; padding-bottom:calc(190px + env(safe-area-inset-bottom)); }
+#weight.active { display:block; }
+#weight .monthly-visual { margin-bottom:18px; }
+#weight .weight-visual, #weight .history-visual, #weight .monthly-visual { min-height:120px; }
+.image-panel::before { opacity:.27; }
+.nutrition-visual::before { opacity:.23; }
+.meal-visual::before { opacity:.22; }
+.water-visual::before { opacity:.24; }
+.weight-visual::before { opacity:.32; }
+.history-visual::before { opacity:.27; }
+.monthly-visual::before { opacity:.30; }
+.today-visual { background:linear-gradient(110deg,rgba(104,29,56,.84),rgba(140,52,84,.70)),url('bg-today.webp') center/cover; }
+.weight-art {
+  min-height:142px; margin:0 0 13px; border-radius:14px; overflow:hidden;
+  display:flex; align-items:flex-end; padding:14px;
+  color:#fff; background:
+    linear-gradient(90deg,rgba(73,25,45,.56),rgba(73,25,45,.10)),
+    url('bg-weight.webp') center 54%/cover;
+  box-shadow:inset 0 0 0 1px #ffffff35;
+}
+.weight-art b { font-size:17px; text-shadow:0 1px 5px #3c172566; }
+.weight-art span { display:block; font-size:11px; margin-top:3px; color:#fff; text-shadow:0 1px 4px #3c172566; }
+@media(max-width:480px) {
+  .app { padding-bottom:calc(142px + env(safe-area-inset-bottom)); }
+  #weight { padding-bottom:calc(210px + env(safe-area-inset-bottom)); }
+  .weight-art { min-height:132px; background-position:center 58%; }
+  .tabs { padding-bottom:calc(9px + env(safe-area-inset-bottom)); }
+}
+
 </style>
 </head>
 <body><div class="app">
@@ -109,8 +143,9 @@ body.modal-open{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscr
  <div id="weeklyPlan" class="weekly-plan"></div>
  <div class="goal-disclaimer">Bu liste katı bir diyet, kalori hedefi veya hızlı kilo değişimi planı değildir. Öğünleri açlık-tokluk durumuna, alerjilerine ve evde bulunan yiyeceklere göre uyarlayabilirsin. Kilo alma/verme hedefini özellikle gelişim çağında bir ebeveynin ve doktor/diyetisyenle değerlendirmek önemlidir. Öğün atlama veya kendini zorlayarak yeme.</div>
 </div>
-<div class="sectionhead"><h3>Kilo günlüğü</h3><span class="smallmuted">Tarihe göre kayıt</span></div><span class="smallmuted">Tarihe göre kayıt</span></div>
+<div class="sectionhead"><h3>Kilo günlüğü</h3><span class="smallmuted">Tarihe göre kayıt</span></div>
 <div class="card image-panel weight-visual">
+ <div class="weight-art"><div><b>Kilo günlüğün</b><span>İlerlemeni sakin ve düzenli takip et</span></div></div>
  <div class="weight-grid"><div class="field"><label>Kayıt tarihi</label><input type="date" id="weightDate"></div><div class="field"><label>Kilo (kg)</label><input type="number" id="weightValue" inputmode="decimal" min="1" max="500" step="0.1" placeholder="Örn. 70.5"></div></div>
  <button class="btn full" onclick="saveWeight()">Kiloyu kaydet</button>
  <div class="note">Kilo kayıtların yalnızca bu cihazdaki tarayıcıda saklanır. Günlük dalgalanmalar normaldir; tek bir ölçüm sağlık veya ilerleme değerlendirmesi değildir.</div>
