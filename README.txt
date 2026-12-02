@@ -1,19 +1,15 @@
-NutriTrack V9 – iPhone Kilo Kaydırma ve Görsel Düzenlemesi
+NutriTrack V10 – Sekme, boşluk, iPhone kaydırma ve görsel düzeltmesi
 
-GitHub deposunun ana dizinine şu dosyaların tamamını yükleyin:
-index.html, manifest.json, sw.js, bg-today.webp, bg-nutrition.webp,
-bg-weight.webp, bg-monthly.webp.
+GitHub deposunun main dalındaki /(root) klasörüne bu paketteki TÜM dosyaları yükleyin ve eskilerinin üzerine yazın.
 
-Önemli:
-- Dosyaları main dalında / (root) konumuna yükleyin.
-- Mevcut dosyaların üzerine yazın.
-- Commit changes ile kaydedin.
-- GitHub Pages dağıtımının yeşil tikle tamamlanmasını bekleyin.
-- iPhone'da siteyi tamamen kapatıp yeniden açın; gerekirse sayfayı yenileyin.
+Dosyalar: index.html, manifest.json, sw.js ve dört bg-*.webp görseli.
 
-V9 düzeltmeleri:
-- Kilo sayfasının alt kısmına sabit alt menü için ek kaydırma alanı.
-- Kilo günlüğündeki hatalı/tekrarlı HTML kapatma etiketinin temizlenmesi.
-- Kilo bölümüne daha görünür, konuyla ilgili tartı görseli.
-- Bölümlerdeki arka plan görsellerinin görünürlüğü artırıldı.
-- PWA önbellek sürümü yenilendi.
+V10 düzeltmeleri:
+- Sekme değişiminde önceki sekmenin içeriği kesin olarak gizlenir; Geçmiş ve Besinlerim ayrı bölümlerdir.
+- Her sekme açıldığında sayfa en üst konumuna döner; önceki sekmeden kalan kaydırma konumu/boş alan temizlenir.
+- iOS modal kilidinin sayfada negatif top değeri bırakması engellenir.
+- Alt sabit menü için tüm bölümlerde yeterli alt kaydırma payı verilir.
+- Kilo, geçmiş, besin, öğün, su ve aylık kartların görselleri daha görünür yapılır.
+- Service worker önbelleği V10 olarak yenilenir.
+
+Yükleme sonrası GitHub Actions/Pages yeşil tikini bekleyin. iPhone'da siteyi tamamen kapatıp yeniden açın.

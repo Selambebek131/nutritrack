@@ -113,6 +113,40 @@ body { overflow-x:hidden; }
   .tabs { padding-bottom:calc(9px + env(safe-area-inset-bottom)); }
 }
 
+
+/* V10: one predictable document scroller, strict tab isolation, visible artwork */
+html,body{width:100%;min-height:100%;overflow-x:hidden;overscroll-behavior-x:none;scroll-behavior:auto}
+body{min-height:100svh;position:relative;top:auto!important;left:auto!important;right:auto!important;overflow-y:auto!important}
+body.modal-open{position:fixed!important;overflow:hidden!important;top:var(--locked-top,0)!important}
+.app{width:100%;max-width:860px;min-height:100svh;height:auto;overflow:visible;overflow-x:clip;margin:0 auto;padding:env(safe-area-inset-top) clamp(12px,3.5vw,24px) calc(168px + env(safe-area-inset-bottom))}
+main{display:block;min-width:0;padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.pages{display:none!important;min-width:0;min-height:0;padding-bottom:18px;transform:none!important;animation:none!important}
+.pages.active{display:block!important}
+.pages[hidden]{display:none!important}
+.tabs{position:fixed!important;left:0;right:0;bottom:0;z-index:50;padding:8px max(6px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tabinner{width:min(860px,100%);margin:0 auto;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tab{min-width:0;padding:8px 3px;white-space:normal;line-height:1.25}
+.image-panel{background-color:rgba(255,255,255,.88);box-shadow:0 5px 18px rgba(70,28,48,.07)}
+.image-panel::before{opacity:.36}
+.nutrition-visual::before{opacity:.38}
+.meal-visual::before{opacity:.34}
+.water-visual::before{opacity:.38}
+.weight-visual::before{opacity:.42}
+.history-visual::before{opacity:.38}
+.monthly-visual::before{opacity:.40}
+.today-visual{background:linear-gradient(110deg,rgba(104,29,56,.70),rgba(140,52,84,.54)),url('bg-today.webp') center/cover}
+.weight-art{min-height:150px;background:linear-gradient(90deg,rgba(73,25,45,.40),rgba(73,25,45,.05)),url('bg-weight.webp') center 54%/cover}
+@media(max-width:480px){
+ .app{padding-left:13px;padding-right:13px;padding-bottom:calc(174px + env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+ .pages{padding-bottom:24px}
+ .tabs{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ .sectionhead{scroll-margin-top:12px}
+ .weight-grid{grid-template-columns:minmax(0,1fr);gap:5px}
+ .weight-art{min-height:142px}
+ .image-panel::before{opacity:.36}
+}
+
 </style>
 </head>
 <body><div class="app">
@@ -131,7 +165,7 @@ body { overflow-x:hidden; }
 <div class="watercontrols"><button class="btn blue" onclick="addWater(150)">＋150 ml</button><button class="btn blue" onclick="addWater(250)">＋250 ml</button><button class="btn blue" onclick="addWater(500)">＋500 ml</button><button class="btn secondary" onclick="customWater()">Özel ekle</button><button class="btn waterminus" onclick="removeWater(150)">−150 ml</button><button class="btn waterminus" onclick="customRemoveWater()">Azalt</button></div>
 <div class="note">Besin değerleri yaklaşık tahmindir; ürün markası, gramaj, tarif ve pişirme yöntemi sonucu değiştirir. Dünya mutfağı kataloğu genel gıda bileşimi tablolarından uyarlanmış yaklaşık değerler içerir. Uygulama tanı veya tıbbi beslenme önerisi sunmaz.</div>
 </section>
-<section class="pages" id="weight">
+<section class="pages" id="weight" hidden>
 <div class="sectionhead"><h3>Beslenme hedefin</h3><span class="smallmuted">İstediğin zaman değiştirebilirsin</span></div>
 <div class="card goal-card">
  <div class="goal-intro"><span class="goal-icon">🌿</span><div><b>Nasıl bir konuda destek istersin?</b><p>Kilo konusunda bir hedefin varsa seç; sana güvenli, dengeli ve esnek bir haftalık öğün fikirleri takvimi gösterelim.</p></div></div>
@@ -155,9 +189,9 @@ body { overflow-x:hidden; }
 <div class="sectionhead"><h3>Aylık değerlendirme</h3><span class="smallmuted">Her ayın 1'inde</span></div>
 <div class="card image-panel monthly-visual"><div id="monthlyReview" class="month-report">Yeterli kayıt oluştuğunda aylık değerlendirme burada görünür.</div><button class="btn secondary full" style="margin-top:10px" onclick="showMonthlyReview(true)">Önceki ayı değerlendir</button></div>
 </section>
-<section class="pages" id="history"><div class="sectionhead"><h3>Kayıt geçmişi</h3></div><div class="card image-panel monthly-visual"><div class="field"><label>Tarih</label><input type="date" id="historyDate" onchange="historyRender()"></div><div id="historyContent"></div></div></section>
-<section class="pages" id="custom"><div class="sectionhead"><h3>Kendi besinlerin</h3><button class="btn sm" onclick="openCustom()">＋ Besin oluştur</button></div><div class="card image-panel nutrition-visual"><div id="customList"></div></div></section>
-<section class="pages" id="backup"><div class="sectionhead"><h3>Yedekleme</h3></div><div class="card image-panel monthly-visual"><p class="smallmuted" style="line-height:1.7">Kayıtlar cihazındaki tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedek al. Bulut eşitlemesi yoktur.</p><button class="btn full" onclick="exportData()">Yedeği indir</button><div style="height:8px"></div><button class="btn secondary full" onclick="document.getElementById('importFile').click()">Yedekten geri yükle</button><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></div></section>
+<section class="pages" id="history" hidden><div class="sectionhead"><h3>Kayıt geçmişi</h3></div><div class="card image-panel monthly-visual"><div class="field"><label>Tarih</label><input type="date" id="historyDate" onchange="historyRender()"></div><div id="historyContent"></div></div></section>
+<section class="pages" id="custom" hidden><div class="sectionhead"><h3>Kendi besinlerin</h3><button class="btn sm" onclick="openCustom()">＋ Besin oluştur</button></div><div class="card image-panel nutrition-visual"><div id="customList"></div></div></section>
+<section class="pages" id="backup" hidden><div class="sectionhead"><h3>Yedekleme</h3></div><div class="card image-panel monthly-visual"><p class="smallmuted" style="line-height:1.7">Kayıtlar cihazındaki tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedek al. Bulut eşitlemesi yoktur.</p><button class="btn full" onclick="exportData()">Yedeği indir</button><div style="height:8px"></div><button class="btn secondary full" onclick="document.getElementById('importFile').click()">Yedekten geri yükle</button><input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></div></section>
 </main></div>
 <nav class="tabs"><div class="tabinner"><button class="tab active" onclick="switchPage('home',this)"><span class="ic">⌂</span>Bugün</button><button class="tab" onclick="switchPage('history',this)"><span class="ic">▤</span>Geçmiş</button><button class="tab" onclick="switchPage('weight',this)"><span class="ic">⚖</span>Kilo</button><button class="tab" onclick="switchPage('custom',this)"><span class="ic">＋</span>Besinlerim</button><button class="tab" onclick="switchPage('backup',this)"><span class="ic">⬇</span>Yedek</button></div></nav>
 
@@ -204,7 +238,20 @@ const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth
 function day(d=active()){return db.days[d]||(db.days[d]={meals:[],water:0,goal:2000})}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function switchPage(id,el){document.querySelectorAll(".pages").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));el.classList.add("active");if(id==="history")historyRender();if(id==="custom")customRender();if(id==="weight"){weightDate.value=weightDate.value||active();weightRender();renderNutritionGoal()}}
+function switchPage(id,el){
+ const allowed=["home","history","weight","custom","backup"];
+ if(!allowed.includes(id))return;
+ // Clear a leftover iOS modal scroll lock before changing sections.
+ document.body.classList.remove("modal-open");document.body.style.position="";document.body.style.top="";document.body.style.left="";document.body.style.right="";document.body.style.width="";document.body.style.overflow="";
+ document.querySelectorAll(".pages").forEach(x=>{const on=x.id===id;x.hidden=!on;x.classList.toggle("active",on);});
+ document.querySelectorAll(".tab").forEach(x=>{const on=x===el;x.classList.toggle("active",on);x.setAttribute("aria-current",on?"page":"false");});
+ // Every tab opens at its own top, never at the previous tab's saved scroll offset.
+ window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;
+ if(id==="history")historyRender();
+ if(id==="custom")customRender();
+ if(id==="weight"){weightDate.value=weightDate.value||active();weightRender();renderNutritionGoal();}
+ requestAnimationFrame(()=>{window.scrollTo(0,0);document.documentElement.scrollTop=0;});
+}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1900)}
 function goToday(){datePick.value=today();render()}
 function allFoods(){return foods.concat(expandedFoods,db.customFoods||[])}
@@ -212,8 +259,8 @@ function totals(items){return items.reduce((s,x)=>({cal:s.cal+x.cal,p:s.p+x.p,c:
 function render(){let d=day(),items=d.meals.flatMap(m=>m.items),t=totals(items);cal.textContent=Math.round(t.cal);protein.textContent=t.p.toFixed(1)+" g";fat.textContent=t.f.toFixed(1)+" g";carb.textContent=t.c.toFixed(1)+" g";fiber.textContent=t.fi.toFixed(1)+" g";waterMini.textContent=d.water+" ml";let macro={p:t.p*4,c:t.c*4,f:t.f*9},macroTotal=macro.p+macro.c+macro.f;[['protein',macro.p],['carb',macro.c],['fat',macro.f]].forEach(([key,val])=>{let pct=macroTotal?Math.round(val/macroTotal*100):0;let bar=document.getElementById(key+"Bar"),label=document.getElementById(key+"Pct");if(bar)bar.style.width=pct+"%";if(label)label.textContent=pct+"%"});let hint=document.getElementById("macroHint");if(hint)hint.textContent=macroTotal?"Kaydedilen besinlerin yaklaşık enerji dağılımı":"Yemek ekledikçe güncellenir";waterGoal.value=d.goal||2000;let pct=Math.min(100,d.water/(d.goal||2000)*100);waterProgress.style.strokeDashoffset=314.16*(1-pct/100);waterCircleText.textContent=Math.round(pct)+"%";waterCircleMl.textContent=d.water+" / "+(d.goal||2000)+" ml";
 meals.innerHTML=d.meals.map(m=>{let mt=totals(m.items);return `<div class="card meal"><div class="mealhead"><span>${esc(m.type)} <span class="smallmuted">${m.items.length} kalem</span></span><span class="smallmuted">${Math.round(mt.cal)} kcal</span></div>${m.items.map(x=>`<div class="foodrow"><div>${x.emoji||"🍽️"} ${esc(x.name)}<small>${esc(x.amount||"")} ${esc(x.unit||"")} · ${esc(x.prep||"")}</small></div><div class="foodnut">${x.p.toFixed(1)} g P<br>${x.f.toFixed(1)} g Y · ${x.fi.toFixed(1)} g lif</div></div>`).join("")}<div class="feedback">${esc(m.evaluation||"Öğün kaydedildi.")}</div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn secondary sm" onclick="deleteMeal('${m.id}')">Öğünü sil</button></div></div>`}).join("")||'<div class="empty">Henüz öğün eklemedin. “Öğün oluştur” ile kahvaltını veya başka bir öğünü hazırlayabilirsin.</div>'}
 let lockedScrollY=0;
-function lockPageScroll(){if(document.body.classList.contains("modal-open"))return;lockedScrollY=window.scrollY||window.pageYOffset||0;document.body.style.top=`-${lockedScrollY}px`;document.body.classList.add("modal-open")}
-function unlockPageScroll(){if(!document.body.classList.contains("modal-open"))return;document.body.classList.remove("modal-open");document.body.style.top="";window.scrollTo(0,lockedScrollY)}
+function lockPageScroll(){if(document.body.classList.contains("modal-open"))return;lockedScrollY=window.scrollY||window.pageYOffset||0;document.body.style.setProperty("--locked-top",`-${lockedScrollY}px`);document.body.classList.add("modal-open")}
+function unlockPageScroll(){if(!document.body.classList.contains("modal-open"))return;document.body.classList.remove("modal-open");document.body.style.removeProperty("--locked-top");window.scrollTo(0,lockedScrollY)}
 function openMeal(){try{draft=[];picked=null;recipeChecked.clear();document.getElementById("mealType").value="Kahvaltı";document.getElementById("mealDate").value=active();document.getElementById("foodSearch").value="";document.getElementById("ingredientSearch").value="";document.getElementById("foodEditor").style.display="none";mode("food");renderFoodSearch();renderIngredients();renderDraft();lockPageScroll();document.getElementById("mealModal").classList.add("open")}catch(e){console.error("Öğün penceresi açılamadı",e);unlockPageScroll();toast("Öğün ekranı açılamadı. Sayfayı yenileyip tekrar dene.")}}
 function closeMeal(){document.getElementById("mealModal").classList.remove("open");unlockPageScroll()}
 function mode(m){currentMode=m;document.getElementById("foodMode").style.display=m==="food"?"block":"none";document.getElementById("saladMode").style.display=m==="salad"?"block":"none";document.getElementById("tabFood").classList.toggle("selected",m==="food");document.getElementById("tabSalad").classList.toggle("selected",m==="salad")}
