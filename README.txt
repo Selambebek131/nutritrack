@@ -1,18 +1,26 @@
-NutriTrack V6 - iPhone PWA
+NutriTrack V7 – iPhone Responsive + Visuals
 
-Dosyalar: index.html, manifest.json, sw.js
+GitHub Pages dosyalari:
+- index.html
+- manifest.json
+- sw.js
+- bg-today.webp
+- bg-nutrition.webp
+- bg-weight.webp
+- bg-monthly.webp
 
-Kurulum / güncelleme:
-1. Bu üç dosyayı GitHub reposundaki nutritrack klasörünün köküne yükle.
-2. Eski dosyaların üzerine yaz.
+Güncelleme:
+1. ZIP içindeki tüm dosyaları GitHub'daki nutritrack deposunun kök dizinine yükle.
+2. Aynı isimli eski dosyaların üzerine yaz; dört bg-*.webp görselini de mutlaka ekle.
 3. GitHub Pages dağıtımının tamamlanmasını bekle.
-4. iPhone Safari'de sayfayı tamamen kapatıp yeniden aç. Gerekirse ana ekrandaki eski kısayolu kaldırıp siteyi tekrar Ana Ekrana Ekle.
+4. iPhone Safari'de siteyi kapatıp yeniden aç. Eski sürüm görünürse sayfayı yeniden yükle; ana ekran kısayolunu kullanıyorsan kısayolu kapatıp yeniden aç.
 
-Özellikler:
-- iPhone mobil görünüm ve çift dokunma / yakınlaştırma engeli
-- Genişletilmiş Türk ve dünya mutfağı besin kataloğu
-- Gramaj / porsiyon seçimi ve özel besin ekleme
-- Tarihe göre kilo günlüğü, grafik ve aylık karşılaştırma
-- Yerel yedekleme / geri yükleme
+Bu sürümde:
+- Kilo tarihi ve kilo alanı küçük telefonlarda alt alta yerleşir.
+- Bugüne dön butonu mobil ekranda tam genişlikte görünür.
+- Aylık değerlendirme ve alt menü için güvenli boşluklar artırıldı.
+- Besin özetine makro dağılım çubukları eklendi.
+- Bugün, öğün, su, kilo, kilo geçmişi ve aylık değerlendirme bölümlerine hafif şeffaf görseller eklendi.
+- Service worker önbellek sürümü yenilendi.
 
-Not: Besin değerleri yaklaşık referans değerleridir. Marka, tarif ve porsiyon değerleri farklılık gösterebilir. Kilo takibi yalnızca bilgilendirme amaçlıdır; tıbbi öneri değildir.
+Not: Besin değerleri yaklaşık referans değerleridir. Kilo günlüğü bilgilendirme amaçlıdır; tıbbi öneri değildir. Kayıtlar bu cihazdaki tarayıcıda saklanır.
